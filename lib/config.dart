@@ -13,8 +13,9 @@
 
 /// Supabase project URL, e.g. https://abcdefgh.supabase.co
 /// Fill these in after creating your project (Settings -> API).
-const String kSupabaseUrl = 'YOUR_SUPABASE_URL';
-const String kSupabaseAnonKey = 'YOUR_SUPABASE_ANON_KEY';
+const String kSupabaseUrl = 'https://fbuulqztoxlpcatqcbzo.supabase.co';
+const String kSupabaseAnonKey =
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZidXVscXp0b3hscGNhdHFjYnpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2MDg3NzEsImV4cCI6MjEwMDE4NDc3MX0.Gj5mpEASnEjg3i62Y_sB1U5kZmCCbzQtCNQhyP-EsVE';
 
 /// True once Supabase.initialize succeeds with real (non-placeholder) values.
 bool gSupabaseReady = false;

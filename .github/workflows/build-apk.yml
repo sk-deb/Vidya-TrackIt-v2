@@ -21,6 +21,9 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Pin: latest stable (3.44+) ships AGP 9 which hard-errors on older
+          # Kotlin DSL deprecations. 3.29.x is AGP 8.7 and matches this app.
+          flutter-version: "3.29.3"
           channel: stable
           cache: true
 
@@ -37,6 +40,8 @@ jobs:
           fi
           echo "--- android/settings.gradle.kts ---"
           cat android/settings.gradle.kts
+          echo "--- android/app/build.gradle.kts ---"
+          cat android/app/build.gradle.kts
 
       - name: Provide Firebase config
         env:

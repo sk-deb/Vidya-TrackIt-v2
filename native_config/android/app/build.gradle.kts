@@ -1,6 +1,7 @@
 // App-level Gradle config applied over the `flutter create` scaffold.
 // Key additions vs. the default: core-library desugaring (required by
 // flutter_local_notifications 17) and the Google Services plugin for Firebase.
+// Compatible with AGP 8.x and AGP 9 (no deprecated kotlinOptions block).
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -17,10 +18,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     defaultConfig {

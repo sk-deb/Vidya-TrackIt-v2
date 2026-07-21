@@ -12,7 +12,8 @@ plugins {
 android {
     namespace = "com.vidya.vidya_trackit"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // Plugins (firebase_*, geolocator, etc.) require NDK 27; Flutter 3.29 defaults to 26.x.
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true

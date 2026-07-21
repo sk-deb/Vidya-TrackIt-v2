@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "liveLocations": {
+      ".read": true,
+      "$busId": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['lat','lng','timestamp'])"
+      }
+    },
+    "proximityAlerts": {
+      "$busId": {
+        "$userId": {
+          ".read": "auth != null && auth.uid == $userId",
+          ".write": "auth != null && auth.uid == $userId"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Lint rules for Vidya TrackIt. Uses the recommended Flutter lint set.
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    avoid_print: true
+
+analyzer:
+  errors:
+    # Keep the demo build green even with a few generated-file warnings.
+    invalid_annotation_target: ignore

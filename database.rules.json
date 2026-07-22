@@ -3,15 +3,15 @@
     "liveLocations": {
       ".read": true,
       "$busId": {
-        ".write": "auth != null",
-        ".validate": "newData.hasChildren(['lat','lng','timestamp'])"
+        ".write": true,
+        ".validate": "newData.hasChildren(['lat','lng','timestamp']) && newData.child('lat').isNumber() && newData.child('lng').isNumber() && newData.child('timestamp').isNumber() && newData.child('lat').val() >= -90 && newData.child('lat').val() <= 90 && newData.child('lng').val() >= -180 && newData.child('lng').val() <= 180"
       }
     },
     "proximityAlerts": {
       "$busId": {
         "$userId": {
-          ".read": "auth != null && auth.uid == $userId",
-          ".write": "auth != null && auth.uid == $userId"
+          ".read": true,
+          ".write": true
         }
       }
     }

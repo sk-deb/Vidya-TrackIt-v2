@@ -20,13 +20,30 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
   bool _tracking = false;
   bool _busy = false;
   Map<String, dynamic>? _last;
+  String? _lastError;
   StreamSubscription<Map<String, dynamic>?>? _sub;
+  StreamSubscription<Map<String, dynamic>?>? _statusSub;
 
   @override
   void initState() {
     super.initState();
     _sub = TripController.instance.updates().listen((event) {
-      if (event != null && mounted) setState(() => _last = event);
+      if (event == null || !mounted) return;
+      setState(() {
+        _last = event;
+        final e = event['error'];
+        if (e is String && e.isNotEmpty) _lastError = e;
+      });
+    });
+    _statusSub = TripController.instance.status().listen((event) {
+      if (event == null || !mounted) return;
+      final e = event['error'];
+      if (e is String && e.isNotEmpty) {
+        setState(() => _lastError = e);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e), backgroundColor: kRed),
+        );
+      }
     });
     TripController.instance.isRunning().then((r) {
       if (mounted) setState(() => _tracking = r);
@@ -36,11 +53,15 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
   @override
   void dispose() {
     _sub?.cancel();
+    _statusSub?.cancel();
     super.dispose();
   }
 
   Future<void> _toggle(String busId) async {
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _lastError = null;
+    });
     if (_tracking) {
       await TripController.instance.endTrip();
       if (mounted) setState(() => _tracking = false);
@@ -53,6 +74,12 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
         );
       } else {
         setState(() => _tracking = true);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Trip started — sharing live GPS…'),
+            backgroundColor: kGreen,
+          ),
+        );
       }
     }
     if (mounted) setState(() => _busy = false);
@@ -191,6 +218,20 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                 ),
               ),
             ),
+            if (_lastError != null) ...[
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: kRed.withOpacity(0.08),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: kRed.withOpacity(0.35)),
+                ),
+                child: Text(_lastError!,
+                    style: const TextStyle(
+                        color: kRed, fontSize: 13, fontWeight: FontWeight.w600)),
+              ),
+            ],
             const SizedBox(height: 26),
             // Debug/status card.
             Container(

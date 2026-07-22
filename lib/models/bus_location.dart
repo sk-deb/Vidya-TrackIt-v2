@@ -38,7 +38,8 @@ class BusLocation {
       };
 
   /// True when we haven't heard from the bus recently -> show "signal lost".
-  bool get isStale => DateTime.now().difference(updatedAt).inSeconds > 30;
+  /// Driver writes ~every 5–7s; allow headroom for network jitter.
+  bool get isStale => DateTime.now().difference(updatedAt).inSeconds > 45;
 
   Duration get age => DateTime.now().difference(updatedAt);
 }

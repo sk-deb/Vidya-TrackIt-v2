@@ -1,6 +1,8 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 
 import '../config.dart';
+import '../firebase_options.dart';
 import '../models/bus_location.dart';
 
 /// Firebase Realtime Database wrapper for the LIVE GPS stream only:
@@ -13,7 +15,17 @@ class RtdbService {
   RtdbService._();
   static final RtdbService instance = RtdbService._();
 
-  FirebaseDatabase get _db => FirebaseDatabase.instance;
+  FirebaseDatabase get _db {
+    final url = DefaultFirebaseOptions.android.databaseURL;
+    if (url != null && url.isNotEmpty) {
+      return FirebaseDatabase.instanceFor(
+        app: Firebase.app(),
+        databaseURL: url,
+      );
+    }
+    return FirebaseDatabase.instance;
+  }
+
   DatabaseReference _busRef(String busId) => _db.ref('liveLocations/$busId');
 
   /// Overwrite the bus's latest position (called by the background service).

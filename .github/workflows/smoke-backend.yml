@@ -1,0 +1,30 @@
+name: Smoke Backend
+
+on:
+  push:
+    branches: [master, main]
+  schedule:
+    # Daily free check that Supabase / RTDB / Worker still respond.
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Backend smoke test
+        env:
+          # Anon + public client endpoints only (no service_role).
+          SUPABASE_URL: https://fbuulqztoxlpcatqcbzo.supabase.co
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          RTDB_URL: https://studio-4139704543-7c1ad-default-rtdb.firebaseio.com
+          WORKER_URL: https://vidya-trackit-proximity.sriharikaleshk.workers.dev/
+        run: |
+          # Fall back to baked defaults in the script if secret is unset.
+          if [ -z "${SUPABASE_ANON_KEY}" ]; then
+            unset SUPABASE_ANON_KEY
+          fi
+          bash tool/smoke_backend.sh
